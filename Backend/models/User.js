@@ -4,8 +4,8 @@ const userSchema = new mongo.Schema(
     {
         name:{ type : String , required : true },
         email:{ type : String , unique : true , required : true},
-        password : { type : String , required : true },
         phone: { type : String , required : true},
+        password : { type : String , required : true },
         role:{ type : String , enum : ["landlord", "tenant", "worker"] , default : "tenant"}
     },
     {
@@ -15,4 +15,4 @@ const userSchema = new mongo.Schema(
 
 const user = mongo.model("user" , userSchema)
 
-module.exports = userSchema
+module.exports = user
