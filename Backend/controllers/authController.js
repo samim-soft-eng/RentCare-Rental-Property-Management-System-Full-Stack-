@@ -89,9 +89,9 @@ const loginuser = async (req,res) => {
 
         //jwt token
         const obj = {
-            id : user._id,
-            email : user.email,
-            role : user.role
+            id : existuser._id,
+            email : existuser.email,
+            role : existuser.role
             
         }
         const token = jwt.sign(obj , process.env.JWT_SECRET , {expiresIn : '1h'})
@@ -109,4 +109,13 @@ const loginuser = async (req,res) => {
     }
 }
 
-module.exports = {registerUser , loginuser}
+const gettenant = async (req,res) => {
+    const alldata = await user.find().select('-password')
+
+    return res.status(201).json({
+        message : "Tenant All data",
+        data : alldata
+    })
+}
+
+module.exports = {registerUser , loginuser , gettenant}
