@@ -5,6 +5,7 @@ require("dotenv").config()
 const connectDB = require("./config/db")
 const authRoutes = require("./routes/authRoutes")
 const propertyRoutes = require("./routes/propertyRoutes")
+const unitRoutes = require("./routes/unitRoutes")
 
 const app = express()
 
@@ -17,6 +18,7 @@ connectDB()
 
 app.use("/api/auth" , authRoutes )
 app.use("/api/property", propertyRoutes)
+app.use("/api/unit", unitRoutes)
 
 app.get("/" , (req,res) => {
     res.status(201).json({
