@@ -1,8 +1,11 @@
 const express = require("express")
 const cors = require("cors")
 require("dotenv").config()
+
 const connectDB = require("./config/db")
 const authRoutes = require("./routes/authRoutes")
+const propertyRoutes = require("./routes/propertyRoutes")
+
 const app = express()
 
 // Middleware
@@ -13,6 +16,7 @@ app.use(express.json())
 connectDB()
 
 app.use("/api/auth" , authRoutes )
+app.use("/api/property", propertyRoutes)
 
 app.get("/" , (req,res) => {
     res.status(201).json({

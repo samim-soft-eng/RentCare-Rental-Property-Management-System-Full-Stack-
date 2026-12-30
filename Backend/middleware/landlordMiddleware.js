@@ -7,4 +7,4 @@ const landlord = (req, res, next) => {
     next()
 }
 
-module.exports = landlord
+module.exports = {landlord}

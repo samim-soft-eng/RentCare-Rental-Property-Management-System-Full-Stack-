@@ -37,6 +37,8 @@ const registerUser = async(req,res) => {
             name , email , password : hashedpass , phone , role
         })
 
+        //todo --> wellcome gmail
+
         return res.status(201).json({
             message : "User successfully register",
             cuser : {
